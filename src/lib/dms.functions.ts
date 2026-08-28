@@ -280,3 +280,16 @@ export const moveAssetStage = createServerFn({ method: "POST" })
     const { advanceAsset } = await import("./dms.server");
     return advanceAsset(data);
   });
+
+/**
+ * Test the S3 connection. Returns diagnostic info (no secrets exposed).
+ * Can be called from the browser to verify S3 is configured correctly.
+ */
+export const testS3Connection = createServerFn({ method: "GET" })
+  .inputValidator((input) => z.object({}).parse(input))
+  .handler(async () => {
+    const { testConnection } = await import("./s3.server");
+    return testConnection();
+  });
+
+
